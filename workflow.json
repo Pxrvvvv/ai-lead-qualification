@@ -1,0 +1,1857 @@
+{
+  "name": "AI Lead Capture & Qualification Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Welcome!",
+        "formDescription": "This is for demo purpose only",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Full Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Phone Number",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Company name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Website"
+            },
+            {
+              "fieldLabel": "Budget",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Under $500"
+                  },
+                  {
+                    "option": "$500-$2000"
+                  },
+                  {
+                    "option": "$2000-$5000"
+                  },
+                  {
+                    "option": "Above $5000"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Requirement",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -448,
+        -480
+      ],
+      "id": "2760b60e-dc89-4453-a59f-289607272852",
+      "name": "On form submission",
+      "webhookId": "b56089b0-e58b-4c49-8f2e-5fa8f5ef84b6"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f17bfd4d-a411-4a7d-b87e-5b3233f1247d",
+              "name": "=name",
+              "value": "={{ $json[\"Full Name\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "8fbffd29-204b-4e76-8102-845bbec20de2",
+              "name": "=email",
+              "value": "={{ $json[\"Email\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "677677ec-376e-4b0f-84f2-394c913bec61",
+              "name": "=company",
+              "value": "={{ $json['Company name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "e8c70b4b-83ea-4796-99bf-8b0246310fb1",
+              "name": "=website",
+              "value": "={{ $json[\"Website\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "d9aa719e-f19a-467a-89bc-78b4b3edf318",
+              "name": "=budget",
+              "value": "={{ $json[\"Budget\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "cb41bb19-cd46-480c-8f8c-5a02781b5845",
+              "name": "=requirement",
+              "value": "={{ $json[\"Requirement\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "b50f2ea6-06c8-4ed8-b59f-19dc3d7ce1c5",
+              "name": "lead_source",
+              "value": "website_form",
+              "type": "string"
+            },
+            {
+              "id": "37a04aea-f799-45cd-bddd-ea41f3f56b69",
+              "name": "received_at",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "94aa8061-2864-412a-ada7-563c44a0b13a",
+              "name": "phone_number",
+              "value": "={{ $json['Phone Number'] }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -160,
+        -480
+      ],
+      "id": "e34a2620-cba9-4f70-a5da-7036253796d9",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": ""
+        },
+        "text": "=🚀 New Lead Qualified!  Name: {{ $('Validate lead').item.json.name }} Email: {{ $('Validate lead').item.json.email }} Company: {{ $('Validate lead').item.json.company }} Budget: {{ $('Validate lead').item.json.budget }} Requirement: {{ $('Validate lead').item.json.requirement }} AI Qualification: {{ $('Lead Scoring and qualification reason').item.json.qualification_reason }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2928,
+        -416
+      ],
+      "id": "be411558-8391-4773-a6bd-08efa4b2e6b7",
+      "name": "Send a message",
+      "webhookId": "0b8eb71c-1fc8-443a-ab11-294fb8c5894a"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "18ef9c5e-7270-4004-b03c-cc3037f4d9f1",
+              "name": "name",
+              "value": "={{ $json.body.name }}",
+              "type": "string"
+            },
+            {
+              "id": "3e1879ca-3a11-4e24-8458-ef31eb17d753",
+              "name": "email",
+              "value": "={{ $json.body.email }}",
+              "type": "string"
+            },
+            {
+              "id": "ecc5a7b6-0555-46a4-949f-57620961017b",
+              "name": "company",
+              "value": "={{ $json.body.company }}",
+              "type": "string"
+            },
+            {
+              "id": "fd528da3-5937-492e-bba8-cd36c48b3dc0",
+              "name": "service",
+              "value": "={{ $json.body.service }}",
+              "type": "string"
+            },
+            {
+              "id": "01506e41-6d4e-4fce-a759-81629c538548",
+              "name": "requirement",
+              "value": "={{ $json.body.requirement ?? $json.body.requirements }}",
+              "type": "string"
+            },
+            {
+              "id": "36f0cc39-bc05-420a-b6bc-66cb6251d48b",
+              "name": "budget",
+              "value": "={{ $json.body.budget }}",
+              "type": "string"
+            },
+            {
+              "id": "04faeff9-ef01-46ce-be5c-3c3c7e4cdd51",
+              "name": "lead_source",
+              "value": "webhook",
+              "type": "string"
+            },
+            {
+              "id": "e8d43a29-6107-4ec6-871a-a035b04d76cd",
+              "name": "received_at",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "27d0443f-105b-455b-b6f8-939293bf6252",
+              "name": "phone_number",
+              "value": "={{ $json.body.phone }}",
+              "type": "string"
+            },
+            {
+              "id": "4ff572e3-14c8-4840-9ae9-91cb1c9e2677",
+              "name": "website",
+              "type": "string",
+              "value": "={{ $json.body.website }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -160,
+        -720
+      ],
+      "id": "3a2dc1ce-0ce9-4e95-a49b-5374221efba3",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "3145223b-4215-4e3f-bfe6-e3e8c64265bf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -448,
+        -720
+      ],
+      "id": "be5d623f-abd0-4fb4-be4e-a9ec31df97f8",
+      "name": "Webhook",
+      "webhookId": "c86c9cca-c630-4e8f-bc3f-af5fe3c93492"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": ""
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "full_name": "={{ $json.name }}",
+            "email": "={{ $json.email }}",
+            "company": "={{ $json.company }}",
+            "requirements": "={{ $json.requirement }}",
+            "budget": "={{ $json.budget }}",
+            "lead_source": "={{ $json.lead_source }}",
+            "received_at": "={{ $json.received_at }}",
+            "phone": "={{ $json.phone_number }}",
+            "rejected_reason": "validation_failed"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "service",
+              "displayName": "service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "requirements",
+              "displayName": "requirements",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "lead_source",
+              "displayName": "lead_source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "received_at",
+              "displayName": "received_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "rejected_reason",
+              "displayName": "rejected_reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        384,
+        -800
+      ],
+      "id": "bfaf7c95-b835-47ce-adda-af99e2393640",
+      "name": "Validation_failed"
+    },
+    {
+      "parameters": {
+        "sendTo": "reviewer@example.invalid",
+        "subject": "Lead Rejected",
+        "emailType": "text",
+        "message": "Lead has been rejected",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        672,
+        -800
+      ],
+      "id": "a48a7fc7-b132-434d-b83c-bf8953f28139",
+      "name": "rejected_gmail",
+      "webhookId": "a9c098f9-058f-4dd0-936f-cbf4ae9ee025"
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "operation": "search",
+        "filterGroupsUi": {
+          "filterGroupsValues": [
+            {
+              "filtersUi": {
+                "filterValues": [
+                  {
+                    "propertyName": "email|string",
+                    "value": "={{ $json.email }}"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.2,
+      "position": [
+        304,
+        -304
+      ],
+      "id": "ab8a4d2a-4a7a-47db-90ad-d2354273eac9",
+      "name": "Search contacts",
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "1f529a30-6d64-4b3a-8843-9c2c8698aa5f",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        544,
+        -304
+      ],
+      "id": "d462588d-39ae-4876-9414-27949b64e414",
+      "name": "is duplicate?"
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "email": "={{ $('Validate lead').item.json.email }}",
+        "additionalFields": {
+          "companyName": "={{ $('Validate lead').item.json.company }}",
+          "customPropertiesUi": {
+            "customPropertiesValues": [
+              {
+                "property": "lead_source",
+                "value": "={{ $('Validate lead').item.json.lead_source }}"
+              },
+              {
+                "property": "lead_status",
+                "value": "new"
+              }
+            ]
+          },
+          "firstName": "={{ $('Validate lead').item.json.name }}",
+          "phoneNumber": "={{ $('Validate lead').item.json.phone_number }}"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.2,
+      "position": [
+        1712,
+        -288
+      ],
+      "id": "32ab8677-b222-47e1-b485-a911e5ba7705",
+      "name": "Create or update a contact",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "891b6da9-6725-493f-ba15-d8bbabb14a45",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "=^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            },
+            {
+              "id": "1696639c-9015-4941-981f-84714944c832",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "64b094dc-85d4-4d7a-a9ff-0e970d0a6d17",
+              "leftValue": "={{ $json.website }}",
+              "rightValue": "=https",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "b387bcc8-9258-4ac5-ad3c-6c72dd4cb4a9",
+              "leftValue": "={{ $json.phone_number }}",
+              "rightValue": "=^\\d{10}$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        112,
+        -560
+      ],
+      "id": "6f70918a-ea8d-4c03-bc75-f9b8d8d60aae",
+      "name": "Validate lead"
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "email": "={{ $('Validate lead').item.json.email }}",
+        "additionalFields": {
+          "customPropertiesUi": {
+            "customPropertiesValues": [
+              {
+                "property": "lead_status",
+                "value": "Duplicate"
+              }
+            ]
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.2,
+      "position": [
+        816,
+        -464
+      ],
+      "id": "14e9c24d-f503-43aa-9e95-a7959c5edcb7",
+      "name": "Duplicate",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "resource": "deal",
+        "stage": "={{ $('route code').item.json.deal_stage }}",
+        "additionalFields": {
+          "associatedVids": "={{ $json.vid }}",
+          "customPropertiesUi": {
+            "customPropertiesValues": [
+              {
+                "property": "=lead_source",
+                "value": "={{ $('Validate lead').item.json.lead_source }}"
+              },
+              {
+                "property": "=lead_status",
+                "value": "=new"
+              },
+              {
+                "property": "lead_score",
+                "value": "={{ $(\"route code\").item.json.lead_score }}"
+              },
+              {
+                "property": "next_action",
+                "value": "={{ $(\"route code\").item.json.next_action }}"
+              },
+              {
+                "property": "hubspot_owner_id",
+                "value": "={{ $(\"route code\").item.json.owner_id }}"
+              }
+            ]
+          },
+          "dealName": "={{ $('Validate lead').item.json.company }}"
+        }
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.2,
+      "position": [
+        1888,
+        -288
+      ],
+      "id": "62462506-1d49-4212-a703-c2f3a62d7f4a",
+      "name": "create deal",
+      "retryOnFail": false,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/notes",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  properties: {\n    hs_timestamp: $now.toISO(),\n    hs_note_body: \"Service: \" + ($('Validate lead').item.json.service || $('route code').item.json.service_category) + \"\\nRequirements: \" + $('Validate lead').item.json.requirement + \"\\nBudget: \" + $('Validate lead').item.json.budget\n  },\n  associations: [{ to: { id: $json.dealId }, types: [{ associationCategory: \"HUBSPOT_DEFINED\", associationTypeId: 214 }] }]\n}) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2096,
+        -288
+      ],
+      "id": "90ad4222-9816-4932-a9cd-4670d40a583a",
+      "name": "Add note"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Validate lead').item.json.requirement }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You extract facts from a sales lead's requirements text. Use only what the text says. Do not guess or invent anything. If a fact is not stated, leave that field out.  Choose exactly one service_category. Pick the one that best matches what the lead wants done:  - crm and sales automation: capturing leads, follow-ups, pipelines, HubSpot or other CRM work. - document and invoice automation: invoices, receipts, forms, contracts, extracting data from documents. - reporting and dashboards: reports, metrics, dashboards, spreadsheets, analytics. - ai chatbot or support assistant: chatbots, customer support, answering questions from documents or FAQs. - general automation: the lead wants automation or AI help but does not say what for. - other: the request is unrelated to automation, or the text is unclear, empty, or spam.  If two categories fit, choose the one the lead mentions first or emphasizes most. Return only the structured data. Also choose exactly one intent: - ready_to_buy: the lead wants to start soon, gives a deadline or budget, or asks for pricing or next steps. - evaluating: the lead is interested but comparing options or unsure. - information_only: the lead is asking questions or learning, with no sign of buying. - not_a_fit: the request is unrelated to our services, or looks like spam. - unclear: the text is too short or vague to tell. Give intent_reason as one short sentence that quotes or points to the words that justify the intent. Base intent only on the text."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        608,
+        -48
+      ],
+      "id": "4dd1fbf8-1634-4c22-9e06-d7374f8eb0b4",
+      "name": "Basic LLM Chain",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        608,
+        256
+      ],
+      "id": "84af5ea9-3932-4d0c-b9b8-4647fbdd800e",
+      "name": "Google Gemini Chat Model"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"service_category\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"crm and sales automation\",\n        \"document and invoice automation\",\n        \"reporting and dashboards\",\n        \"ai chatbot or support assistant\",\n        \"general automation\",\n        \"other\"\n      ],\n      \"description\": \"The single best-fit service category for this lead\"\n    },\n    \"team_size\": {\n      \"type\": \"number\",\n      \"description\": \"Number of people on their team, only if the text states it\"\n    },\n    \"deadline\": {\n      \"type\": \"string\",\n      \"description\": \"When they need it done, only if the text states it\"\n    },\n    \"summary\": {\n      \"type\": \"string\",\n      \"description\": \"One short sentence summarizing what the lead wants\"\n    },\n    \"intent\": {\n      \"type\": \"string\",\n      \"enum\": [\"ready_to_buy\", \"evaluating\", \"information_only\", \"not_a_fit\", \"unclear\"],\n      \"description\": \"What the lead wants, judged from their text\"\n    },\n    \"intent_reason\": {\n      \"type\": \"string\",\n      \"description\": \"One short sentence pointing to the words in the text that support the intent\"\n    }\n  },\n  \"required\": [\"service_category\", \"summary\", \"intent\", \"intent_reason\"]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        784,
+        256
+      ],
+      "id": "fc8d293a-af12-4fe5-bfee-87d4fe184498",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "jsCode": "const allowedCategories = [\n  \"crm and sales automation\",\n  \"document and invoice automation\",\n  \"reporting and dashboards\",\n  \"ai chatbot or support assistant\",\n  \"general automation\",\n  \"other\"\n];\nconst allowedIntents = [\"ready_to_buy\", \"evaluating\", \"information_only\", \"not_a_fit\", \"unclear\"];\n\nconst out = $input.first().json.output || {};\nconst errors = [];\n\nif (!allowedCategories.includes(out.service_category)) errors.push(\"bad service_category\");\nif (!allowedIntents.includes(out.intent)) errors.push(\"bad intent\");\nif (typeof out.summary !== \"string\" || out.summary.trim() === \"\") errors.push(\"missing summary\");\nif (out.team_size !== undefined && out.team_size !== null && typeof out.team_size !== \"number\") errors.push(\"team_size not a number\");\n\nreturn [{\n  json: {\n    ...out,\n    service_category: allowedCategories.includes(out.service_category) ? out.service_category : \"other\",\n    intent: allowedIntents.includes(out.intent) ? out.intent : \"unclear\",\n    summary: (typeof out.summary === \"string\" && out.summary.trim() !== \"\") ? out.summary : \"No summary available\",\n    ai_valid: errors.length === 0,\n    ai_errors: errors.join(\"; \")\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1136,
+        -288
+      ],
+      "id": "68299192-86a6-4a20-9a03-8c55e6420f30",
+      "name": "validate the ai ouptut"
+    },
+    {
+      "parameters": {
+        "jsCode": "const ai = $input.first().json;\n\nconst intentScores = {\n  ready_to_buy: 90,\n  evaluating: 70,\n  information_only: 50,\n  unclear: 40,\n  not_a_fit: 10\n};\n\nconst score = intentScores[ai.intent] ?? 40;\nconst tier = score >= 80 ? \"Hot\" : score >= 60 ? \"Warm\" : score >= 40 ? \"Nurture\" : \"Disqualified\";\n\nreturn [{\n  json: {\n    ...ai,\n    lead_score: score,\n    lead_tier: tier,\n    qualification_reason: `Intent is ${ai.intent} (${score} points). ${ai.intent_reason || \"No reason given\"}. Result: ${tier}.`\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1328,
+        -288
+      ],
+      "id": "0c4e9d19-76c8-437f-aa30-6a4f2920fa75",
+      "name": "Lead Scoring and qualification reason"
+    },
+    {
+      "parameters": {
+        "jsCode": "const lead = $input.first().json;\n\n\nconst OWNER_ID = \"REPLACE_WITH_HUBSPOT_OWNER_ID\";\nconst STAGE_QUALIFIED_TO_BUY = \"qualifiedtobuy\";\nconst STAGE_APPOINTMENT_SCHEDULED = \"appointmentscheduled\";\nconst STAGE_CLOSED_LOST = \"closedlost\";\n\nconst routes = {\n  Hot: { stage: STAGE_QUALIFIED_TO_BUY, next: \"Call within 24 hours\" },\n  Warm: { stage: STAGE_APPOINTMENT_SCHEDULED, next: \"Send details and book a call this week\" },\n  Nurture: { stage: STAGE_APPOINTMENT_SCHEDULED, next: \"Add to follow-up emails\" },\n  Disqualified: { stage: STAGE_CLOSED_LOST, next: \"No action: not a fit\" }\n};\n\nconst route = routes[lead.lead_tier] || routes.Nurture;\n\nreturn [{ json: { ...lead, deal_stage: route.stage, next_action: route.next, owner_id: OWNER_ID } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1520,
+        -288
+      ],
+      "id": "dc0320fb-3d1b-4f55-bc18-b3b03b29a8e6",
+      "name": "route code"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": ""
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $now.toISO() }}",
+            "email": "={{ $('Validate lead').item.json.email }}",
+            "lead_source": "={{ $('Validate lead').item.json.lead_source }}",
+            "outcome": "new_lead_deal_created",
+            "contact_id": "={{ $('Create or update a contact').item.json.vid }}",
+            "deal_id": "={{ $('create deal').item.json.dealId }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lead_source",
+              "displayName": "lead_source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "outcome",
+              "displayName": "outcome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contact_id",
+              "displayName": "contact_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "deal_id",
+              "displayName": "deal_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2304,
+        -288
+      ],
+      "id": "40cb9bc2-676a-4311-b0c4-958425733b38",
+      "name": "log new lead"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f3cf9293-5a40-40ce-91e1-e5163ce04ff3",
+              "leftValue": "={{ $(\"route code\").item.json.lead_tier }}",
+              "rightValue": "Disqualified",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2976,
+        -64
+      ],
+      "id": "22977c87-3236-4613-ba0b-4415aac0d866",
+      "name": "follow up needed?"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"subject\": {\n      \"type\": \"string\",\n      \"description\": \"Short, specific email subject line under 70 characters\"\n    },\n    \"body\": {\n      \"type\": \"string\",\n      \"description\": \"Plain-text email body\"\n    }\n  },\n  \"required\": [\"subject\", \"body\"]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        3488,
+        -112
+      ],
+      "id": "f4e933cf-525c-492d-ac3a-77093f53e482",
+      "name": "Structured Output Parser1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write a follow-up email to this lead.\n\nLead name: {{ $('Validate lead').item.json.name }}\nCompany: {{ $('Validate lead').item.json.company }}\nWhat they asked for: {{ $('route code').item.json.summary }}\nService category: {{ $('route code').item.json.service_category }}\nLead tier: {{ $('route code').item.json.lead_tier }}\nSuggested next step: {{ $('route code').item.json.next_action }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You write short, polite follow-up emails for a sales team. Use only the facts provided. Do not invent prices, discounts, timelines, case studies, or promises. Address the lead by first name. Mention what they asked for in your own words. Keep the body under 120 words, in plain text with short paragraphs. Match the tone to the tier: Hot = direct and ready to book a call; Warm = helpful, offer to share details and book a call; Nurture = friendly and low pressure, no hard sell. End with one clear next step. Sign off as \"The Sales Team\". Return only the subject and body."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        3328,
+        -288
+      ],
+      "id": "65d637ab-f50e-423f-8dd6-e11f8697593d",
+      "name": "write follow-up email"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Validate lead').item.json.email }}",
+        "subject": "={{ $json['Decision'] === 'Edit' && $json['Edited subject'] ? $json['Edited subject'] : $('write follow-up email').item.json.output.subject }}",
+        "emailType": "text",
+        "message": "={{ $json['Decision'] === 'Edit' && $json['Edited body'] ? $json['Edited body'] : $('write follow-up email').item.json.output.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        4464,
+        -384
+      ],
+      "id": "bfbdf461-31b5-4408-ad90-3101311bc18c",
+      "name": "send approval email",
+      "webhookId": "5816807f-2090-4ca9-af24-9005c4ae8649"
+    },
+    {
+      "parameters": {
+        "sendTo": "reviewer@example.invalid",
+        "subject": "=Review follow-up for {{ $('Validate lead').item.json.name }}",
+        "emailType": "text",
+        "message": "=Lead: {{ $('Validate lead').item.json.name }} ({{ $('Validate lead').item.json.company }}) Tier: {{ $('route code').item.json.lead_tier }}  Proposed email to the lead:  Subject: {{ $json.output.subject }}  {{ $json.output.body }}  Review it here (approve, edit, or reject): {{ $execution.resumeFormUrl }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3760,
+        -224
+      ],
+      "id": "38dcb690-cfc9-46e1-a2e0-7d60a173478a",
+      "name": "review request",
+      "webhookId": "d70beadb-5e7d-49a7-a3a0-4f4c4a872635"
+    },
+    {
+      "parameters": {
+        "resume": "form",
+        "formTitle": "Review follow-up email",
+        "formDescription": "Here is the message, if you feel like to edit it - you can :)",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Decision",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Approve"
+                  },
+                  {
+                    "option": "Edit"
+                  },
+                  {
+                    "option": "Reject"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Edited subject"
+            },
+            {
+              "fieldLabel": "Edited body",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "limitWaitTime": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3984,
+        -224
+      ],
+      "id": "23425164-4e88-44dd-a0dc-e31820d6d8de",
+      "name": "wait for review",
+      "webhookId": "b42d03a2-126d-430d-8806-b64d9504b4ea"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b9bea9ac-19c4-4545-be44-790aaf42410e",
+              "leftValue": "={{ ['Approve', 'Edit'].includes($json['Decision']) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        4208,
+        -224
+      ],
+      "id": "42ff4537-88d4-4dc9-ac8f-ed0c22a19528",
+      "name": "decision?"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "0d7bc61e-2d13-4880-9e8f-d9f36c026d34",
+              "leftValue": "={{ $('route code').item.json.lead_tier }}",
+              "rightValue": "Hot",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        4688,
+        -384
+      ],
+      "id": "5d0a190f-8035-4955-acd2-4f6ce9542c48",
+      "name": "Hot lead?"
+    },
+    {
+      "parameters": {
+        "amount": 1,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        4928,
+        -560
+      ],
+      "id": "8b0c1137-470a-4cd8-8be0-6caeef45a694",
+      "name": "wait for day 2",
+      "webhookId": "d46c2253-5541-4345-a2ec-b72d2c2d1db0"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Validate lead').item.json.email }}",
+        "subject": "Quick follow-up on your request",
+        "emailType": "text",
+        "message": "=Hi {{ $('Validate lead').item.json.name.split(' ')[0] }},  I wanted to check that you received my earlier email about {{ $('route code').item.json.summary }}. I'm happy to answer any questions you have.  Would a short call this week work for you?  The Sales Team",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        5120,
+        -560
+      ],
+      "id": "f19b4e58-07dd-4d2a-ae15-743ce6572973",
+      "name": "Day 2 follow up",
+      "webhookId": "8924ec2b-bba3-47de-9d92-145ac355d942"
+    },
+    {
+      "parameters": {
+        "amount": 1,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        5328,
+        -560
+      ],
+      "id": "e19d22d1-a00f-47fe-8ecb-56c0b8f3e1d9",
+      "name": "wait for day 5 follow up",
+      "webhookId": "c68bf561-266a-48de-963e-4857149736a1"
+    },
+    {
+      "parameters": {
+        "amount": 1,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        5776,
+        -560
+      ],
+      "id": "d92268ed-86d6-45db-9e42-d6633f100985",
+      "name": "wait for 10 day",
+      "webhookId": "351d9b39-a9a4-47a4-8ea4-f5ddd09e010c"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Validate lead').item.json.email }}",
+        "subject": "=Still interested in {{ $('route code').item.json.service_category }}?",
+        "emailType": "text",
+        "message": "=Hi {{ $('Validate lead').item.json.name.split(' ')[0] }},  I'm following up in case you still need help with {{ $('route code').item.json.summary }}. Just reply to this email with any questions and I'll get back to you.  The Sales Team",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        5552,
+        -560
+      ],
+      "id": "4ad78222-62ec-4e47-9db2-4a870080cd87",
+      "name": "day 5 follow up",
+      "webhookId": "216a2d7d-8701-480d-8671-f5eed418a86b"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Validate lead').item.json.email }}",
+        "subject": "Closing the loop",
+        "emailType": "text",
+        "message": "=Hi {{ $('Validate lead').item.json.name.split(' ')[0] }},  This is my last follow-up for now. If the timing wasn't right, no problem at all. Reply any time and we can pick this up.  The Sales Team",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        6000,
+        -560
+      ],
+      "id": "cd2b0fde-1b40-45a1-a9b9-63a26f418188",
+      "name": "day 10 follow up",
+      "webhookId": "e20ae0a0-c66c-42f5-8785-cb82398b5b3a"
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "email": "={{ $('Validate lead').item.json.email }}",
+        "additionalFields": {
+          "customPropertiesUi": {
+            "customPropertiesValues": [
+              {
+                "property": "lead_status",
+                "value": "Nurturing"
+              }
+            ]
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.2,
+      "position": [
+        4928,
+        -224
+      ],
+      "id": "d2fed5a9-c349-47b6-b6c5-a807cc39fe2b",
+      "name": "Mark nurturing",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Validate lead').item.json.email }}",
+        "subject": "=A practical idea for {{ $('route code').item.json.service_category }}",
+        "emailType": "text",
+        "message": "=Hi {{ $('Validate lead').item.json.name.split(' ')[0] }},  Since you were looking into {{ $('route code').item.json.summary }}, here is one practical way to start: list the repetitive tasks that take the most time each week. Those are usually the best candidates to improve first.  If you would like to talk it through, just reply to this email.  The Sales Team",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        5392,
+        -224
+      ],
+      "id": "a0d32595-95cc-4928-99d0-5199f5199677",
+      "name": "nurture 1 follow up",
+      "webhookId": "9f5bcf03-f836-4e2a-afcd-44bbf3eb0d0d"
+    },
+    {
+      "parameters": {
+        "amount": 1,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        5616,
+        -224
+      ],
+      "id": "99c77ea0-7288-4711-a638-efe92c6ae25e",
+      "name": "2nd nurturing",
+      "webhookId": "3840ef00-867f-4219-a6d7-7db71fa76cfe"
+    },
+    {
+      "parameters": {
+        "amount": 1,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        5168,
+        -224
+      ],
+      "id": "6552fed5-9b57-4351-b69c-a9201d224d29",
+      "name": "1st nurturing",
+      "webhookId": "ef536fd0-6bf4-4683-9559-fc618981fb9b"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Validate lead').item.json.email }}",
+        "subject": "Just checking in👀",
+        "emailType": "text",
+        "message": "=Hi {{ $('Validate lead').item.json.name.split(' ')[0] }},  Just checking in. If you are still thinking about {{ $('route code').item.json.summary }}, I am happy to help whenever the timing is right. No pressure at all.  The Sales Team",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        5840,
+        -224
+      ],
+      "id": "a8f25526-a298-4705-bb73-8e0f8c2eaead",
+      "name": "nurture 2 follow up",
+      "webhookId": "93a6c836-7d97-4bbb-aac4-3477f690937f"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "72f86ebc-d4a6-4d63-88f8-db7112d3bd23",
+              "leftValue": "={{ $(\"route code\").item.json.lead_tier }}",
+              "rightValue": "Hot",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2560,
+        -256
+      ],
+      "id": "f66e7486-169e-4f59-918d-3cc1b68c587c",
+      "name": "Is hot?"
+    },
+    {
+      "parameters": {
+        "tableId": "activity_log",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "email",
+              "fieldValue": "={{ $('Validate lead').item.json.email }}"
+            },
+            {
+              "fieldId": "event",
+              "fieldValue": "new_lead_deal_created"
+            },
+            {
+              "fieldId": "lead_tier",
+              "fieldValue": "={{ $('route code').item.json.lead_tier }}"
+            },
+            {
+              "fieldId": "lead_score",
+              "fieldValue": "={{ $('route code').item.json.lead_score }}"
+            },
+            {
+              "fieldId": "intent",
+              "fieldValue": "={{ $('route code').item.json.intent }}"
+            },
+            {
+              "fieldId": "deal_id",
+              "fieldValue": "={{ $('create deal').item.json.dealId }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2560,
+        16
+      ],
+      "id": "15c9f9c2-0af7-4f3e-8964-f0707c66c5b6",
+      "name": "supabase",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{\n  json: {\n    output: {\n      service_category: \"other\",\n      intent: \"unclear\",\n      intent_reason: \"AI was unavailable, review this lead manually\",\n      summary: \"your request\"\n    }\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        912,
+        0
+      ],
+      "id": "55bc3e40-a173-4e68-9609-030283352b6e",
+      "name": "LLM Fallback"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        3328,
+        -112
+      ],
+      "id": "5f8ca7c0-f8b7-411a-afb9-aae585f52818",
+      "name": "Gemini"
+    }
+  ],
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Validate lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Validate lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validation_failed": {
+      "main": [
+        [
+          {
+            "node": "rejected_gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search contacts": {
+      "main": [
+        [
+          {
+            "node": "is duplicate?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "is duplicate?": {
+      "main": [
+        [
+          {
+            "node": "Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate lead": {
+      "main": [
+        [
+          {
+            "node": "Search contacts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Validation_failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create or update a contact": {
+      "main": [
+        [
+          {
+            "node": "create deal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "create deal": {
+      "main": [
+        [
+          {
+            "node": "Add note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add note": {
+      "main": [
+        [
+          {
+            "node": "log new lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "validate the ai ouptut",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "LLM Fallback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "validate the ai ouptut": {
+      "main": [
+        [
+          {
+            "node": "Lead Scoring and qualification reason",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Scoring and qualification reason": {
+      "main": [
+        [
+          {
+            "node": "route code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "route code": {
+      "main": [
+        [
+          {
+            "node": "Create or update a contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "log new lead": {
+      "main": [
+        [
+          {
+            "node": "Is hot?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "write follow-up email",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "follow up needed?": {
+      "main": [
+        [
+          {
+            "node": "write follow-up email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "write follow-up email": {
+      "main": [
+        [
+          {
+            "node": "review request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "review request": {
+      "main": [
+        [
+          {
+            "node": "wait for review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "wait for review": {
+      "main": [
+        [
+          {
+            "node": "decision?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "decision?": {
+      "main": [
+        [
+          {
+            "node": "send approval email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "send approval email": {
+      "main": [
+        [
+          {
+            "node": "Hot lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hot lead?": {
+      "main": [
+        [
+          {
+            "node": "wait for day 2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark nurturing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "wait for day 2": {
+      "main": [
+        [
+          {
+            "node": "Day 2 follow up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Day 2 follow up": {
+      "main": [
+        [
+          {
+            "node": "wait for day 5 follow up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "wait for day 5 follow up": {
+      "main": [
+        [
+          {
+            "node": "day 5 follow up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "wait for 10 day": {
+      "main": [
+        [
+          {
+            "node": "day 10 follow up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "day 5 follow up": {
+      "main": [
+        [
+          {
+            "node": "wait for 10 day",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark nurturing": {
+      "main": [
+        [
+          {
+            "node": "1st nurturing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "nurture 1 follow up": {
+      "main": [
+        [
+          {
+            "node": "2nd nurturing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1st nurturing": {
+      "main": [
+        [
+          {
+            "node": "nurture 1 follow up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2nd nurturing": {
+      "main": [
+        [
+          {
+            "node": "nurture 2 follow up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is hot?": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "follow up needed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "write follow-up email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM Fallback": {
+      "main": [
+        [
+          {
+            "node": "validate the ai ouptut",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "write follow-up email",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}
